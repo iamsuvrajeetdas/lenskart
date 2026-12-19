@@ -1,0 +1,72 @@
+{
+  "recognized": "amul",
+  "stages": [
+    {
+      "name": "interpret instruction",
+      "ms": 0.29999998211860657,
+      "startHeap": 4021471,
+      "endHeap": 4051091
+    },
+    {
+      "name": "decode QR check and JPEG",
+      "ms": 19.400000005960464,
+      "startHeap": 4051383,
+      "endHeap": 6793802
+    },
+    {
+      "name": "reference recognition",
+      "ms": 3.5999999940395355,
+      "startHeap": 6794018,
+      "endHeap": 6548762
+    },
+    {
+      "name": "sort observed shelf prices",
+      "ms": 0,
+      "startHeap": 6548978,
+      "endHeap": 6550910
+    },
+    {
+      "name": "eligibility checks",
+      "ms": 0,
+      "startHeap": 6551362,
+      "endHeap": 6559450
+    }
+  ],
+  "leads": [
+    {
+      "store": "Fetch N Buy",
+      "price": 7400,
+      "match": "exact"
+    },
+    {
+      "store": "StarQuik",
+      "price": 7900,
+      "match": "exact"
+    },
+    {
+      "store": "BigBasket",
+      "price": 8000,
+      "match": "exact"
+    }
+  ],
+  "stops": [
+    {
+      "window": "asap",
+      "results": [
+        "Seller not verified",
+        "Seller not verified",
+        "Seller not verified"
+      ]
+    },
+    {
+      "window": "day",
+      "results": [
+        "Seller not verified",
+        "Seller not verified",
+        "Seller not verified"
+      ]
+    }
+  ],
+  "balance": "₹500",
+  "scope": "Separate Mac Chromium component run. Manually transferred live browser observations, no seller registry or location supplied. No simulated price fallback."
+}

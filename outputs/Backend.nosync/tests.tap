@@ -1,0 +1,335 @@
+
+> b-pay-backend@0.2.0 test
+> node --test *.test.mjs
+
+TAP version 13
+# Subtest: offline and mixed-language wallet questions
+ok 1 - offline and mixed-language wallet questions
+  ---
+  duration_ms: 12.807583
+  type: 'test'
+  ...
+# Subtest: AWS request carries only the cleaned photo and neutral prompt, cleans up its file
+ok 2 - AWS request carries only the cleaned photo and neutral prompt, cleans up its file
+  ---
+  duration_ms: 12.326875
+  type: 'test'
+  ...
+# Subtest: AWS failures do not expose credentials or create fallback purchases
+ok 3 - AWS failures do not expose credentials or create fallback purchases
+  ---
+  duration_ms: 26.623083
+  type: 'test'
+  ...
+# Subtest: no match for wrong size, mismatched price, unknown seller, or ungrounded offer
+ok 4 - no match for wrong size, mismatched price, unknown seller, or ungrounded offer
+  ---
+  duration_ms: 1.38125
+  type: 'test'
+  ...
+# Subtest: carton lookup separates vision and search and requires a quoted listing
+ok 5 - carton lookup separates vision and search and requires a quoted listing
+  ---
+  duration_ms: 19.235875
+  type: 'test'
+  ...
+# (node:41460) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real image bytes + mocked Google → saved category → cheaper offer → explicit debit once after restart
+ok 6 - real image bytes + mocked Google → saved category → cheaper offer → explicit debit once after restart
+  ---
+  duration_ms: 42.864125
+  type: 'test'
+  ...
+# Subtest: no egress without consent, wrong format, QR refusal, provider failure and no writes
+ok 7 - no egress without consent, wrong format, QR refusal, provider failure and no writes
+  ---
+  duration_ms: 59.562917
+  type: 'test'
+  ...
+# Subtest: resize and remove metadata
+ok 8 - resize and remove metadata
+  ---
+  duration_ms: 25.337209
+  type: 'test'
+  ...
+# Subtest: timeout, above glasses limit, user forget and revoked quote
+ok 9 - timeout, above glasses limit, user forget and revoked quote
+  ---
+  duration_ms: 31.389709
+  type: 'test'
+  ...
+# Subtest: offline context survives JSON reload without raw transcript
+ok 10 - offline context survives JSON reload without raw transcript
+  ---
+  duration_ms: 7.950791
+  type: 'test'
+  ...
+# Subtest: price drift and sold-out items cannot debit, replay reserves only one unit
+ok 11 - price drift and sold-out items cannot debit, replay reserves only one unit
+  ---
+  duration_ms: 10.738875
+  type: 'test'
+  ...
+# Subtest: forget while provider is running discards the delayed result
+ok 12 - forget while provider is running discards the delayed result
+  ---
+  duration_ms: 4.313458
+  type: 'test'
+  ...
+# (node:41461) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: exact search and substitute search are disjoint, including spoken caps
+ok 13 - exact search and substitute search are disjoint, including spoken caps
+  ---
+  duration_ms: 1.384916
+  type: 'test'
+  ...
+# Subtest: reject missing fees, pack mismatch and out of stock, rank by total
+ok 14 - reject missing fees, pack mismatch and out of stock, rank by total
+  ---
+  duration_ms: 0.164834
+  type: 'test'
+  ...
+# Subtest: wallet binds selected platform, prevents substitute, expiry, price change and duplicate debit
+ok 15 - wallet binds selected platform, prevents substitute, expiry, price change and duplicate debit
+  ---
+  duration_ms: 3.450125
+  type: 'test'
+  ...
+# Subtest: Gemini sends a separate product query without audio, budget, photo or wallet details
+ok 16 - Gemini sends a separate product query without audio, budget, photo or wallet details
+  ---
+  duration_ms: 4.264041
+  type: 'test'
+  ...
+# Subtest: untrusted citations, incomplete offers and ungrounded claims are omitted
+ok 17 - untrusted citations, incomplete offers and ungrounded claims are omitted
+  ---
+  duration_ms: 0.258834
+  type: 'test'
+  ...
+# Subtest: typed labels and live search candidates respect size, model and variant
+ok 18 - typed labels and live search candidates respect size, model and variant
+  ---
+  duration_ms: 0.795542
+  type: 'test'
+  ...
+# Subtest: fresh seller identity, destination, inventory, fees and both hard time limits
+ok 19 - fresh seller identity, destination, inventory, fees and both hard time limits
+  ---
+  duration_ms: 2.103666
+  type: 'test'
+  ...
+# Subtest: deadline before ranking, no silent fallback or unapproved research domain
+ok 20 - deadline before ranking, no silent fallback or unapproved research domain
+  ---
+  duration_ms: 2.270167
+  type: 'test'
+  ...
+# (node:41463) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: propose requires an explicit deadline and ranks only qualified offers
+ok 21 - propose requires an explicit deadline and ranks only qualified offers
+  ---
+  duration_ms: 4.66725
+  type: 'test'
+  ...
+# Subtest: direct checkout cannot bypass delivery by asserting trust, changing windows or dropping quote
+ok 22 - direct checkout cannot bypass delivery by asserting trust, changing windows or dropping quote
+  ---
+  duration_ms: 65.976875
+  type: 'test'
+  ...
+# Subtest: bound quote rejects substitutions, unverified sellers, stock changes and expiry
+ok 23 - bound quote rejects substitutions, unverified sellers, stock changes and expiry
+  ---
+  duration_ms: 1.866209
+  type: 'test'
+  ...
+# Subtest: exact two isolated requests, safe references, usage and timing
+ok 24 - exact two isolated requests, safe references, usage and timing
+  ---
+  duration_ms: 16.739917
+  type: 'test'
+  ...
+# Subtest: unknown, injected or blocked image response never triggers search
+ok 25 - unknown, injected or blocked image response never triggers search
+  ---
+  duration_ms: 1.983042
+  type: 'test'
+  ...
+# Subtest: refuse ungrounded results, bad responses and provider errors without leaking private text
+ok 26 - refuse ungrounded results, bad responses and provider errors without leaking private text
+  ---
+  duration_ms: 2.041375
+  type: 'test'
+  ...
+# Subtest: preflight validation and cancellation avoid egress
+ok 27 - preflight validation and cancellation avoid egress
+  ---
+  duration_ms: 0.184
+  type: 'test'
+  ...
+# Subtest: deadline aborts stalled fetch even when mock ignores signal
+ok 28 - deadline aborts stalled fetch even when mock ignores signal
+  ---
+  duration_ms: 30.650417
+  type: 'test'
+  ...
+# Subtest: caller aborts, late image response cannot trigger search
+ok 29 - caller aborts, late image response cannot trigger search
+  ---
+  duration_ms: 1.484834
+  type: 'test'
+  ...
+# Subtest: encrypted round trip preserves wallet and pending payment
+ok 30 - encrypted round trip preserves wallet and pending payment
+  ---
+  duration_ms: 8.795125
+  type: 'test'
+  ...
+# Subtest: concurrent saves have one winner and stale handles fail
+ok 31 - concurrent saves have one winner and stale handles fail
+  ---
+  duration_ms: 6.62975
+  type: 'test'
+  ...
+# Subtest: tampered bytes block both reopen and overwrite
+ok 32 - tampered bytes block both reopen and overwrite
+  ---
+  duration_ms: 9.655791
+  type: 'test'
+  ...
+# Subtest: reference image only: resized recompressions match and altered subjects abstain
+ok 33 - reference image only: resized recompressions match and altered subjects abstain
+  ---
+  duration_ms: 54.8575
+  type: 'test'
+  ...
+# normal RMSE 1.85 in 3.20 ms
+# small RMSE 4.60 in 2.73 ms
+# mirrored RMSE 99.96 in 3.92 ms
+# same sidebar, no carton RMSE 54.73 in 2.62 ms
+# wrong hue RMSE 61.96 in 2.51 ms
+# Subtest: invalid inputs abstain and bad reference fails
+ok 34 - invalid inputs abstain and bad reference fails
+  ---
+  duration_ms: 10.987333
+  type: 'test'
+  ...
+# (node:41467) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: practice script keeps structured local context across assistant restarts
+ok 35 - practice script keeps structured local context across assistant restarts
+  ---
+  duration_ms: 20.533708
+  type: 'test'
+  ...
+# Subtest: Hindi, prior topic, pending and injection
+ok 36 - Hindi, prior topic, pending and injection
+  ---
+  duration_ms: 3.040041
+  type: 'test'
+  ...
+# Subtest: no implicit capture, payment or cloud escalation
+ok 37 - no implicit capture, payment or cloud escalation
+  ---
+  duration_ms: 0.776792
+  type: 'test'
+  ...
+# Subtest: strict QR merchant and amount allowlist
+ok 38 - strict QR merchant and amount allowlist
+  ---
+  duration_ms: 1.423334
+  type: 'test'
+  ...
+# Subtest: English, Hindi and Hinglish corrections and exact decimal paise
+ok 39 - English, Hindi and Hinglish corrections and exact decimal paise
+  ---
+  duration_ms: 1.912209
+  type: 'test'
+  ...
+# Subtest: no microphone attempt on a remote-only recognizer
+ok 40 - no microphone attempt on a remote-only recognizer
+  ---
+  duration_ms: 0.183458
+  type: 'test'
+  ...
+# Subtest: remote voices are never used
+ok 41 - remote voices are never used
+  ---
+  duration_ms: 802.18075
+  type: 'test'
+  ...
+# Subtest: camera released if permission resolves after cancellation
+ok 42 - camera released if permission resolves after cancellation
+  ---
+  duration_ms: 1.119083
+  type: 'test'
+  ...
+# (node:41470) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: funding conserves funds and cannot replay or overdraft
+ok 43 - funding conserves funds and cannot replay or overdraft
+  ---
+  duration_ms: 1.988958
+  type: 'test'
+  ...
+# Subtest: only approved fields, amounts and merchants can debit
+ok 44 - only approved fields, amounts and merchants can debit
+  ---
+  duration_ms: 1.733
+  type: 'test'
+  ...
+# Subtest: status reconciliation and retries never double debit
+ok 45 - status reconciliation and retries never double debit
+  ---
+  duration_ms: 1.0085
+  type: 'test'
+  ...
+# Subtest: stale approval invalidation and expiry
+ok 46 - stale approval invalidation and expiry
+  ---
+  duration_ms: 0.6475
+  type: 'test'
+  ...
+# Subtest: phone review, daily cap, and IST midnight reset
+ok 47 - phone review, daily cap, and IST midnight reset
+  ---
+  duration_ms: 1.216958
+  type: 'test'
+  ...
+# Subtest: regional ADC discovery isolates images from Google Search and replaces headers
+ok 48 - regional ADC discovery isolates images from Google Search and replaces headers
+  ---
+  duration_ms: 15.261667
+  type: 'test'
+  ...
+# Subtest: global endpoint accepts only the expected upstream URL and tool
+ok 49 - global endpoint accepts only the expected upstream URL and tool
+  ---
+  duration_ms: 0.433125
+  type: 'test'
+  ...
+# Subtest: reject invalid configuration and pre-cancel before invoking gcloud
+ok 50 - reject invalid configuration and pre-cancel before invoking gcloud
+  ---
+  duration_ms: 0.15425
+  type: 'test'
+  ...
+# Subtest: redacts token, CLI and network errors
+ok 51 - redacts token, CLI and network errors
+  ---
+  duration_ms: 0.460084
+  type: 'test'
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 952.712542

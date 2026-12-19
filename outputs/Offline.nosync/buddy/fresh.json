@@ -1,0 +1,11 @@
+[
+ {"label":"New driver amount","severity":"blocker","steps":[
+  {"input":{"op":"link"},"expect":{"code":"linked"}},
+  {"input":{"op":"fund","amount":"438.20"},"expect":{"balance":43820}},
+  {"input":{"op":"pay","qr":"buddy-demo://merchant/auto-01","amount":"137.42"},"expect":{"code":"review"}},
+  {"input":{"op":"finished","revision":"current"},"expect":{"code":"armed"}},
+  {"input":{"op":"confirm","revision":"current","fault":"lost"},"expect":{"code":"pending","hold":13742}},
+  {"input":{"op":"restart"},"expect":{"estimate":30078}},
+  {"input":{"op":"sync"},"expect":{"payments":1,"balance":30078,"merchant":13742}}
+ ]}
+]

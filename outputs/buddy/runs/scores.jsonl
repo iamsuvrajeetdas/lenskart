@@ -1,0 +1,6 @@
+{"run":"6111a9d4-9111-4fcd-ad37-3c8dd51fd6b0","at":"2026-12-19T06:57:52.712Z","pass":0,"total":42,"blockers":38,"threshold":0.95,"ms":14,"timeLeftMin":197,"beforeDeadline":true,"gate":false}
+{"run":"e3ae2a20-f6b6-4487-be2b-f13a80caca31","at":"2026-12-19T06:58:28.646Z","pass":40,"total":42,"blockers":2,"threshold":0.95,"ms":9,"timeLeftMin":196,"beforeDeadline":true,"gate":false}
+{"run":"5aed6f38-a8ab-4fa0-a053-d93d3f1548cf","at":"2026-12-19T06:58:34.496Z","pass":42,"total":42,"blockers":0,"threshold":0.95,"ms":7,"timeLeftMin":196,"beforeDeadline":true,"gate":true}
+{"run":"d6172c32-b9de-48fc-bf48-b6489e542584","at":"2026-12-19T06:59:20.256Z","pass":52,"total":52,"blockers":0,"threshold":0.95,"ms":17,"timeLeftMin":195,"beforeDeadline":true,"gate":true}
+{"run":"c46dd275-c7dc-48bb-9c9f-5cfb1c415afd","at":"2026-12-19T06:59:57.949Z","pass":52,"total":52,"blockers":0,"threshold":0.95,"ms":24,"timeLeftMin":195,"beforeDeadline":true,"gate":true}
+{"run":"7cc32678-971f-47ef-8ef7-e8885cbb4b6e","at":"2026-12-19T07:00:48.893Z","pass":52,"total":52,"blockers":0,"threshold":0.95,"ms":6,"timeLeftMin":194,"beforeDeadline":true,"gate":true}

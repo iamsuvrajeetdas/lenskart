@@ -1,0 +1,96 @@
+TAP version 13
+# Subtest: offline and mixed-language wallet questions
+ok 1 - offline and mixed-language wallet questions
+  ---
+  duration_ms: 42.525709
+  type: 'test'
+  ...
+# Subtest: encrypted round trip preserves wallet and pending payment
+ok 2 - encrypted round trip preserves wallet and pending payment
+  ---
+  duration_ms: 9.33275
+  type: 'test'
+  ...
+# Subtest: concurrent saves have one winner and stale handles fail
+ok 3 - concurrent saves have one winner and stale handles fail
+  ---
+  duration_ms: 0.997375
+  type: 'test'
+  ...
+# Subtest: tampered bytes block both reopen and overwrite
+ok 4 - tampered bytes block both reopen and overwrite
+  ---
+  duration_ms: 1.30825
+  type: 'test'
+  ...
+# Subtest: strict QR merchant and amount allowlist
+ok 5 - strict QR merchant and amount allowlist
+  ---
+  duration_ms: 1.381958
+  type: 'test'
+  ...
+# Subtest: English, Hindi and Hinglish corrections and exact decimal paise
+ok 6 - English, Hindi and Hinglish corrections and exact decimal paise
+  ---
+  duration_ms: 2.357542
+  type: 'test'
+  ...
+# Subtest: no microphone attempt on a remote-only recognizer
+ok 7 - no microphone attempt on a remote-only recognizer
+  ---
+  duration_ms: 0.363959
+  type: 'test'
+  ...
+# Subtest: remote voices are never used
+ok 8 - remote voices are never used
+  ---
+  duration_ms: 800.5855
+  type: 'test'
+  ...
+# Subtest: camera released if permission resolves after cancellation
+ok 9 - camera released if permission resolves after cancellation
+  ---
+  duration_ms: 0.86575
+  type: 'test'
+  ...
+# (node:32357) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: funding conserves funds and cannot replay or overdraft
+ok 10 - funding conserves funds and cannot replay or overdraft
+  ---
+  duration_ms: 5.041792
+  type: 'test'
+  ...
+# Subtest: only approved fields, amounts and merchants can debit
+ok 11 - only approved fields, amounts and merchants can debit
+  ---
+  duration_ms: 1.113
+  type: 'test'
+  ...
+# Subtest: status reconciliation and retries never double debit
+ok 12 - status reconciliation and retries never double debit
+  ---
+  duration_ms: 0.551875
+  type: 'test'
+  ...
+# Subtest: stale approval invalidation and expiry
+ok 13 - stale approval invalidation and expiry
+  ---
+  duration_ms: 0.427334
+  type: 'test'
+  ...
+# Subtest: phone review, daily cap, and IST midnight reset
+ok 14 - phone review, daily cap, and IST midnight reset
+  ---
+  duration_ms: 1.038125
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 860.527083

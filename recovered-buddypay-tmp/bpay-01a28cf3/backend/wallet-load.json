@@ -1,0 +1,170 @@
+{
+  "pass": true,
+  "scope": "HTTP test-credit ledger only. Client wall time includes queueing. Business declines are expected in negative tests.",
+  "wallets": 88,
+  "requests": 1640,
+  "durationMs": 266.34,
+  "requestsPerSec": 6157.57,
+  "latencyMs": {
+    "p50": 3.28,
+    "p95": 6.55,
+    "p99": 10.78
+  },
+  "errorCount": 0,
+  "ledgerSnapshotsChecked": 1624,
+  "ledgerViolations": 0,
+  "driverHeapBytes": {
+    "initial": 4562816,
+    "sampledPeak": 40283272,
+    "end": 26123856
+  },
+  "scenarios": [
+    {
+      "name": "concurrent duplicate confirmations",
+      "pass": true,
+      "wallets": 8,
+      "peakConcurrent": 48,
+      "volume": {
+        "prepare": 8,
+        "confirm": 128,
+        "state": 8
+      },
+      "requests": 144,
+      "durationMs": 57.34,
+      "requestsPerSec": 2511.25,
+      "latencyMs": {
+        "p50": 4.42,
+        "p95": 11.01,
+        "p99": 16.67
+      },
+      "errorCount": 0,
+      "errors": {},
+      "expectedDeclines": 0,
+      "discardedResponses": 0,
+      "ledgerSnapshotsChecked": 144,
+      "ledgerViolations": 0
+    },
+    {
+      "name": "daily cap contention",
+      "pass": true,
+      "wallets": 8,
+      "peakConcurrent": 24,
+      "volume": {
+        "prepare": 80,
+        "confirm": 72,
+        "state": 8
+      },
+      "requests": 160,
+      "durationMs": 39.54,
+      "requestsPerSec": 4046.49,
+      "latencyMs": {
+        "p50": 3.49,
+        "p95": 6.73,
+        "p99": 7.35
+      },
+      "errorCount": 0,
+      "errors": {},
+      "expectedDeclines": 8,
+      "discardedResponses": 0,
+      "ledgerSnapshotsChecked": 160,
+      "ledgerViolations": 0
+    },
+    {
+      "name": "concurrent duplicate funding",
+      "pass": true,
+      "wallets": 8,
+      "peakConcurrent": 48,
+      "volume": {
+        "fund": 136,
+        "state": 8
+      },
+      "requests": 144,
+      "durationMs": 23.31,
+      "requestsPerSec": 6176.41,
+      "latencyMs": {
+        "p50": 4.2,
+        "p95": 7.66,
+        "p99": 7.79
+      },
+      "errorCount": 0,
+      "errors": {},
+      "expectedDeclines": 8,
+      "discardedResponses": 0,
+      "ledgerSnapshotsChecked": 144,
+      "ledgerViolations": 0
+    },
+    {
+      "name": "lost confirmation body recovered by status",
+      "pass": true,
+      "wallets": 16,
+      "peakConcurrent": 8,
+      "volume": {
+        "prepare": 16,
+        "status": 32,
+        "confirm": 16
+      },
+      "requests": 64,
+      "durationMs": 13.42,
+      "requestsPerSec": 4768.88,
+      "latencyMs": {
+        "p50": 1.52,
+        "p95": 2.83,
+        "p99": 3.05
+      },
+      "errorCount": 0,
+      "errors": {},
+      "expectedDeclines": 0,
+      "discardedResponses": 16,
+      "ledgerSnapshotsChecked": 48,
+      "ledgerViolations": 0
+    },
+    {
+      "name": "approval substitution and wallet isolation",
+      "pass": true,
+      "wallets": 16,
+      "peakConcurrent": 22,
+      "volume": {
+        "prepare": 16,
+        "confirm": 64,
+        "state": 24
+      },
+      "requests": 104,
+      "durationMs": 16.6,
+      "requestsPerSec": 6266.04,
+      "latencyMs": {
+        "p50": 1.39,
+        "p95": 2.51,
+        "p99": 2.58
+      },
+      "errorCount": 0,
+      "errors": {},
+      "expectedDeclines": 56,
+      "discardedResponses": 0,
+      "ledgerSnapshotsChecked": 104,
+      "ledgerViolations": 0
+    },
+    {
+      "name": "parallel state reads",
+      "pass": true,
+      "wallets": 32,
+      "peakConcurrent": 32,
+      "volume": {
+        "state": 1024
+      },
+      "requests": 1024,
+      "durationMs": 115.61,
+      "requestsPerSec": 8857.63,
+      "latencyMs": {
+        "p50": 3.29,
+        "p95": 5.48,
+        "p99": 5.86
+      },
+      "errorCount": 0,
+      "errors": {},
+      "expectedDeclines": 0,
+      "discardedResponses": 0,
+      "ledgerSnapshotsChecked": 1024,
+      "ledgerViolations": 0
+    }
+  ]
+}

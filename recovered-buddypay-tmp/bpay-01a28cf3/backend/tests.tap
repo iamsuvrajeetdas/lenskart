@@ -1,0 +1,200 @@
+
+> b-pay-backend@0.2.0 test
+> node --test *.test.mjs
+
+TAP version 13
+# Subtest: offline and mixed-language wallet questions
+ok 1 - offline and mixed-language wallet questions
+  ---
+  duration_ms: 13.373417
+  type: 'test'
+  ...
+# (node:34059) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real image bytes + mocked Google → saved category → cheaper offer → explicit debit once after restart
+ok 2 - real image bytes + mocked Google → saved category → cheaper offer → explicit debit once after restart
+  ---
+  duration_ms: 23.226042
+  type: 'test'
+  ...
+# Subtest: no egress without consent, wrong format, QR refusal, provider failure and no writes
+ok 3 - no egress without consent, wrong format, QR refusal, provider failure and no writes
+  ---
+  duration_ms: 42.591666
+  type: 'test'
+  ...
+# Subtest: resize and remove metadata
+ok 4 - resize and remove metadata
+  ---
+  duration_ms: 24.280208
+  type: 'test'
+  ...
+# Subtest: timeout, above glasses limit, user forget and revoked quote
+ok 5 - timeout, above glasses limit, user forget and revoked quote
+  ---
+  duration_ms: 28.047625
+  type: 'test'
+  ...
+# Subtest: offline context survives JSON reload without raw transcript
+ok 6 - offline context survives JSON reload without raw transcript
+  ---
+  duration_ms: 7.608083
+  type: 'test'
+  ...
+# Subtest: price drift and sold-out items cannot debit, replay reserves only one unit
+ok 7 - price drift and sold-out items cannot debit, replay reserves only one unit
+  ---
+  duration_ms: 7.657042
+  type: 'test'
+  ...
+# Subtest: forget while provider is running discards the delayed result
+ok 8 - forget while provider is running discards the delayed result
+  ---
+  duration_ms: 4.150625
+  type: 'test'
+  ...
+# Subtest: exact two isolated requests, safe references, usage and timing
+ok 9 - exact two isolated requests, safe references, usage and timing
+  ---
+  duration_ms: 20.05575
+  type: 'test'
+  ...
+# Subtest: unknown, injected or blocked image response never triggers search
+ok 10 - unknown, injected or blocked image response never triggers search
+  ---
+  duration_ms: 2.293083
+  type: 'test'
+  ...
+# Subtest: refuse ungrounded results, bad responses and provider errors without leaking private text
+ok 11 - refuse ungrounded results, bad responses and provider errors without leaking private text
+  ---
+  duration_ms: 2.426333
+  type: 'test'
+  ...
+# Subtest: preflight validation and cancellation avoid egress
+ok 12 - preflight validation and cancellation avoid egress
+  ---
+  duration_ms: 0.187583
+  type: 'test'
+  ...
+# Subtest: deadline aborts stalled fetch even when mock ignores signal
+ok 13 - deadline aborts stalled fetch even when mock ignores signal
+  ---
+  duration_ms: 31.204209
+  type: 'test'
+  ...
+# Subtest: caller aborts, late image response cannot trigger search
+ok 14 - caller aborts, late image response cannot trigger search
+  ---
+  duration_ms: 0.530875
+  type: 'test'
+  ...
+# Subtest: encrypted round trip preserves wallet and pending payment
+ok 15 - encrypted round trip preserves wallet and pending payment
+  ---
+  duration_ms: 8.943375
+  type: 'test'
+  ...
+# Subtest: concurrent saves have one winner and stale handles fail
+ok 16 - concurrent saves have one winner and stale handles fail
+  ---
+  duration_ms: 3.357208
+  type: 'test'
+  ...
+# Subtest: tampered bytes block both reopen and overwrite
+ok 17 - tampered bytes block both reopen and overwrite
+  ---
+  duration_ms: 2.190209
+  type: 'test'
+  ...
+# (node:34062) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: practice script keeps structured local context across assistant restarts
+ok 18 - practice script keeps structured local context across assistant restarts
+  ---
+  duration_ms: 13.895667
+  type: 'test'
+  ...
+# Subtest: Hindi, prior topic, pending and injection
+ok 19 - Hindi, prior topic, pending and injection
+  ---
+  duration_ms: 2.032792
+  type: 'test'
+  ...
+# Subtest: no implicit capture, payment or cloud escalation
+ok 20 - no implicit capture, payment or cloud escalation
+  ---
+  duration_ms: 1.850417
+  type: 'test'
+  ...
+# Subtest: strict QR merchant and amount allowlist
+ok 21 - strict QR merchant and amount allowlist
+  ---
+  duration_ms: 1.06575
+  type: 'test'
+  ...
+# Subtest: English, Hindi and Hinglish corrections and exact decimal paise
+ok 22 - English, Hindi and Hinglish corrections and exact decimal paise
+  ---
+  duration_ms: 1.898208
+  type: 'test'
+  ...
+# Subtest: no microphone attempt on a remote-only recognizer
+ok 23 - no microphone attempt on a remote-only recognizer
+  ---
+  duration_ms: 0.210291
+  type: 'test'
+  ...
+# Subtest: remote voices are never used
+ok 24 - remote voices are never used
+  ---
+  duration_ms: 802.102541
+  type: 'test'
+  ...
+# Subtest: camera released if permission resolves after cancellation
+ok 25 - camera released if permission resolves after cancellation
+  ---
+  duration_ms: 1.696667
+  type: 'test'
+  ...
+# (node:34065) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: funding conserves funds and cannot replay or overdraft
+ok 26 - funding conserves funds and cannot replay or overdraft
+  ---
+  duration_ms: 1.868542
+  type: 'test'
+  ...
+# Subtest: only approved fields, amounts and merchants can debit
+ok 27 - only approved fields, amounts and merchants can debit
+  ---
+  duration_ms: 1.4825
+  type: 'test'
+  ...
+# Subtest: status reconciliation and retries never double debit
+ok 28 - status reconciliation and retries never double debit
+  ---
+  duration_ms: 0.725375
+  type: 'test'
+  ...
+# Subtest: stale approval invalidation and expiry
+ok 29 - stale approval invalidation and expiry
+  ---
+  duration_ms: 0.464583
+  type: 'test'
+  ...
+# Subtest: phone review, daily cap, and IST midnight reset
+ok 30 - phone review, daily cap, and IST midnight reset
+  ---
+  duration_ms: 1.132875
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 857.946209

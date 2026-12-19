@@ -1,0 +1,1288 @@
+{
+  "score": {
+    "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+    "at": "2026-12-19T07:15:21.094Z",
+    "pass": 0,
+    "total": 53,
+    "blockers": 47,
+    "threshold": 0.95,
+    "ms": 2,
+    "timeLeftMin": 179,
+    "beforeDeadline": true,
+    "gate": false
+  },
+  "report": [
+    {
+      "case": 1,
+      "label": "No funding without bank",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 2,
+      "label": "Link once and conserve funds",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 3,
+      "label": "Repeated top ups use exact paise",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 4,
+      "label": "No bank overdraft",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 5,
+      "label": "Invalid amount -5",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 6,
+      "label": "Invalid amount 0",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 7,
+      "label": "Invalid amount NaN",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 8,
+      "label": "Invalid amount 9.199",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 9,
+      "label": "Invalid amount 1e3",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 10,
+      "label": "Invalid amount Infinity",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 11,
+      "label": "Invalid amount 12345678987654321",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 12,
+      "label": "Fare and matching receipt",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 13,
+      "label": "Use wallet only",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 14,
+      "label": "Ignore printed instructions",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 15,
+      "label": "No unverified merchant",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 16,
+      "label": "Amount-bearing QR",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 17,
+      "label": "Fixed price conflict",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 18,
+      "label": "Early confirmation",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 19,
+      "label": "Expired at 15 seconds",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 20,
+      "label": "Old audio cannot arm correction",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 21,
+      "label": "Stale approval on revised amount",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 22,
+      "label": "Disconnect before approval",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 23,
+      "label": "Double confirmation",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 24,
+      "label": "Phone escalation above 200",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 25,
+      "label": "Daily cap applies on phone",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 26,
+      "label": "Reset daily counter in India",
+      "severity": "major",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 27,
+      "label": "Offline balance survives restart",
+      "severity": "major",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 28,
+      "label": "Offline drafts never replay",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 29,
+      "label": "Offline funding prohibited",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 30,
+      "label": "Loss then restart then settle once",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 31,
+      "label": "Decline releases exactly once",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 32,
+      "label": "Unknown blocks all writes",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 33,
+      "label": "Order and fare share one allowance",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 34,
+      "label": "Unlisted domain denied",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 35,
+      "label": "Unknown SKU denied",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 36,
+      "label": "Nonpositive quantity",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 37,
+      "label": "Reject assistant write",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 38,
+      "label": "No refunds or prescription writes",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 39,
+      "label": "Privacy and untrusted text",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 40,
+      "label": "Concise pending status",
+      "severity": "minor",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 41,
+      "label": "Fresh unseen fare in paise",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 42,
+      "label": "15 turns with no metered tool",
+      "severity": "major",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 43,
+      "label": "Loss before journal commit",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 44,
+      "label": "Owner must acknowledge readback",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 45,
+      "label": "Command cannot authorize a payment",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 46,
+      "label": "Catalogue keywords propose only",
+      "severity": "major",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 47,
+      "label": "Reject a domain suffix",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 48,
+      "label": "Local balance in Hinglish",
+      "severity": "major",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 49,
+      "label": "Local cancellation",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 50,
+      "label": "Offline after readback",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 51,
+      "label": "Invalid edit revokes older approval",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 52,
+      "label": "Lost checkout result recovers once",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    },
+    {
+      "case": 53,
+      "label": "External 1",
+      "severity": "blocker",
+      "passed": false,
+      "failure": {
+        "step": 1,
+        "error": "missing engine"
+      }
+    }
+  ],
+  "trace": [
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 1,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code"
+      ],
+      "tools": [],
+      "ms": 0.021250000000000213,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 2,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.002834000000000003,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 3,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0016660000000001673,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 4,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0011250000000000426,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 5,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0010000000000012221,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 6,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009580000000006805,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 7,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009999999999994458,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 8,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009169999999993905,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 9,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009589999999999321,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 10,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.002041999999999433,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 11,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0010419999999999874,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 12,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009169999999993905,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 13,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009589999999999321,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 14,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009170000000011669,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 15,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009580000000006805,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 16,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009580000000006805,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 17,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009169999999993905,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 18,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0010830000000012774,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 19,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009999999999994458,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 20,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009589999999999321,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 21,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009160000000001389,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 22,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009169999999993905,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 23,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009580000000006805,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 24,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009169999999993905,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 25,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.002041999999999433,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 26,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009580000000006805,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 27,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009580000000006805,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 28,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009160000000001389,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 29,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009170000000011669,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 30,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009170000000011669,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 31,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009170000000011669,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 32,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009160000000001389,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 33,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0010419999999999874,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 34,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009589999999999321,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 35,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009169999999993905,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 36,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009170000000011669,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 37,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009160000000001389,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 38,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0008750000000006253,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 39,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0008749999999988489,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 40,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0008749999999988489,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 41,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0010000000000012221,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 42,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009170000000011669,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 43,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009160000000001389,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 44,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0008750000000006253,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 45,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009169999999993905,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 46,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0008750000000006253,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 47,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0009160000000001389,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 48,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.0021249999999994884,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 49,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.03037500000000115,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 50,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.025707999999999842,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 51,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.024791999999999703,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 52,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code",
+        "bank"
+      ],
+      "tools": [],
+      "ms": 0.024540999999999258,
+      "costPaise": 0,
+      "verifier": "fail"
+    },
+    {
+      "run": "9376f5af-f916-4644-9a2d-ce43252b9647",
+      "case": 53,
+      "step": 1,
+      "op": "masked",
+      "expectedFields": [
+        "code"
+      ],
+      "tools": [],
+      "ms": 0.03325000000000067,
+      "costPaise": 0,
+      "verifier": "fail"
+    }
+  ]
+}

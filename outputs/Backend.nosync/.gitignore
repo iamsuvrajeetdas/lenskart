@@ -1,0 +1,7 @@
+demo.sqlite*
+*.png
+.DS_Store
+
+node_modules/
+*.sqlite*
+.env*

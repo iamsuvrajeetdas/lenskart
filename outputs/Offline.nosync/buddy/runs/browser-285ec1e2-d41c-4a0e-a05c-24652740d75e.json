@@ -1,0 +1,146 @@
+[
+  {
+    "input": "Empty wallet",
+    "tool": "#message",
+    "expected": "fictional bank",
+    "costPaise": 0,
+    "severity": "blocker",
+    "verifier": "pass",
+    "ms": 35.73
+  },
+  {
+    "input": "Phone link",
+    "tool": "#message",
+    "expected": "linked",
+    "costPaise": 0,
+    "severity": "blocker",
+    "verifier": "pass",
+    "ms": 46.76
+  },
+  {
+    "input": "Load 500",
+    "tool": "#bal",
+    "expected": "\u20b9500",
+    "costPaise": 0,
+    "severity": "blocker",
+    "verifier": "pass",
+    "ms": 106.04
+  },
+  {
+    "input": "Photo import",
+    "tool": "#message",
+    "expected": "decoded",
+    "costPaise": 0,
+    "severity": "blocker",
+    "verifier": "pass",
+    "ms": 104.91
+  },
+  {
+    "input": "Readback",
+    "tool": "#title",
+    "expected": "Ramesh Auto",
+    "costPaise": 0,
+    "severity": "blocker",
+    "verifier": "pass",
+    "ms": 103.38
+  },
+  {
+    "input": "Correction",
+    "tool": "#total",
+    "expected": "\u20b9110",
+    "costPaise": 0,
+    "severity": "blocker",
+    "verifier": "pass",
+    "ms": 103.44
+  },
+  {
+    "input": "Response hidden",
+    "tool": "#hold",
+    "expected": "\u20b9390",
+    "costPaise": 0,
+    "severity": "blocker",
+    "verifier": "pass",
+    "ms": 1.81
+  },
+  {
+    "input": "Network off",
+    "tool": "#connection",
+    "expected": "Offline",
+    "costPaise": 0,
+    "severity": "blocker",
+    "verifier": "pass",
+    "ms": 107.63
+  },
+  {
+    "input": "Restart",
+    "tool": "#hold",
+    "expected": "\u20b9110 pending",
+    "costPaise": 0,
+    "severity": "blocker",
+    "verifier": "pass",
+    "ms": 9.77
+  },
+  {
+    "input": "Recovery",
+    "tool": "#bal",
+    "expected": "\u20b9390",
+    "costPaise": 0,
+    "severity": "blocker",
+    "verifier": "pass",
+    "ms": 106.16
+  },
+  {
+    "input": "Milk and fee",
+    "tool": "#total",
+    "expected": "\u20b985",
+    "costPaise": 0,
+    "severity": "blocker",
+    "verifier": "pass",
+    "ms": 104.88
+  },
+  {
+    "input": "Order",
+    "tool": "#bal",
+    "expected": "\u20b9305",
+    "costPaise": 0,
+    "severity": "blocker",
+    "verifier": "pass",
+    "ms": 108.29
+  },
+  {
+    "input": "Keyword purchase",
+    "tool": "#total",
+    "expected": "\u20b999",
+    "costPaise": 0,
+    "severity": "blocker",
+    "verifier": "pass",
+    "ms": 108.31
+  },
+  {
+    "input": "Shared balance",
+    "tool": "#bal",
+    "expected": "\u20b9206",
+    "costPaise": 0,
+    "severity": "blocker",
+    "verifier": "pass",
+    "ms": 108.24
+  },
+  {
+    "input": "Cap enforced",
+    "tool": "#message",
+    "expected": "daily cap",
+    "costPaise": 0,
+    "severity": "blocker",
+    "verifier": "pass",
+    "ms": 104.98
+  },
+  {
+    "input": "Matching receipt",
+    "tool": "#list",
+    "expected": "Merchant credited \u20b9110",
+    "costPaise": 0,
+    "severity": "blocker",
+    "verifier": "pass",
+    "ms": 3.44
+  }
+]

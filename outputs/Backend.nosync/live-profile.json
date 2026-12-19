@@ -1,0 +1,13 @@
+[
+  {
+    "error": "Gemini key missing",
+    "stages": [
+      {
+        "name": "click to routed JPEG",
+        "ms": 49,
+        "heapBefore": 2976461,
+        "heapAfter": 6218348
+      }
+    ]
+  }
+]

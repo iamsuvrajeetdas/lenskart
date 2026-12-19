@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Buddy Pay • Demo wallet</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#152c2a;font:15px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:540px;margin:auto;padding:22px 16px 64px}
+header,.row,.between{display:flex;gap:10px;align-items:center}header,.between{justify-content:space-between}header{margin-bottom:20px}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.5px}h3{font-size:16px}small,.small{font-size:13px;color:#556866}svg{vertical-align:middle}
+button,input,select,.btn{font:inherit;border-radius:13px;padding:12px;min-height:46px;min-width:0;color:inherit;border:1px solid #dce3df;background:#fff}button,.btn{cursor:pointer;font-weight:600;text-align:center;touch-action:manipulation}button:active,.btn:active{transform:translateY(1px)}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #709250}
+input,select{width:100%}input[type=checkbox]{width:20px;min-height:20px;accent-color:#164d45}label{font-size:14px;font-weight:550;display:block}
+.full{width:100%}.dark{background:#123f39;color:white;border-color:#123f39}.lime{background:#dafa82;color:#15332d;border:none}.pill{border-radius:36px;font-size:12px;min-height:34px;padding:8px 12px}
+.card,details{border-radius:22px;background:white;padding:18px;margin-top:14px;border:1px solid #e1e7e1}.stack>*+*{margin-top:12px}
+.hero{background:#113d38;color:#fff;border:0;padding:21px;position:relative;overflow:hidden}
+.hero:after{content:'';position:absolute;right:-58px;top:-48px;width:178px;height:178px;border:1px solid #ffffff38;border-radius:50%;box-shadow:0 0 0 17px #ffffff08,0 0 0 34px #ffffff08,0 0 0 51px #ffffff08;pointer-events:none}
+.hero small{color:#d7e8df}.number{font-size:48px;font-weight:650;letter-spacing:-2.2px;line-height:1.3;margin:4px 0 12px}
+.hero .between{align-items:end}.tabs{display:flex;gap:4px;background:#e3eae5;padding:4px;border-radius:16px;margin-top:16px}.tabs button{flex:1;border:none;background:transparent;min-height:40px;padding:9px 6px;font-size:14px}.tabs [aria-selected=true]{background:white;box-shadow:0 1px 4px #1232}
+.note{font-size:14px;padding:12px 14px;background:#e1eee7;border-radius:14px;margin-top:12px;overflow-wrap:anywhere}.warn{background:#fff0cb;color:#643901}.sep{border-top:1px solid #e6ebe8;padding-top:12px}.actions>*{flex:1}.value{font-variant-numeric:tabular-nums}summary{cursor:pointer;font-weight:650}
+[hidden]{display:none!important}details[open] summary{margin-bottom:14px}
+dialog{border:0;border-radius:22px;color:inherit;padding:22px;width:min(92%,430px)}dialog::backdrop{background:#08241fc2}.amount{font-size:38px;letter-spacing:-1.5px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 monospace;max-height:245px;overflow:auto}footer{font-size:12px;color:#526764;text-align:center;padding:18px}
+</style></head>
+<body><main>
+<header><div class="row"><svg width="39" height="39" viewBox="0 0 40 40"><rect width="40" height="40" rx="14" fill="#dafa82"/><path d="M6 17h28m-28 0c0 14 12 12 12 0m4 0c0 12 12 14 12 0" fill="none" stroke="#153a32" stroke-width="2.8" stroke-linecap="round"/></svg><h1>Buddy Pay</h1></div><button class="pill" id="connection">Connecting…</button></header>
+<section class="hero card"><small id="balLabel">Wallet balance</small><div id="bal" class="number">—</div><div class="between"><div><small id="limit">Daily allowance</small><br><strong id="remaining"></strong></div><button class="lime" id="add">Link demo bank</button></div></section>
+<div style="text-align:center;margin-top:8px"><small>Demo credits only · No real money</small></div>
+<div id="message" role="status" class="note">Opening this device’s wallet…</div>
+<section id="pending" class="card stack" hidden><h2>Waiting for a receipt</h2><p id="hold"></p><button id="sync" class="dark full">Check original payment</button></section>
+<nav class="tabs"><button data-tab="fare" aria-selected="true">QR pay</button><button data-tab="shop">Shop</button><button data-tab="history">Activity</button></nav>
+<section id="fare" class="card stack"><h2>Pay a driver or café</h2><div class="row actions"><label class="btn" for="photo">Import QR photo</label><label class="btn" for="camera">Take photo</label></div>
+<input hidden type="file" accept="image/*" id="photo"><input hidden type="file" accept="image/*" capture="environment" id="camera">
+<p class="small">Use one demo QR per image. Photos are decoded here and discarded. Or choose a test recipient.</p>
+<select aria-label="Test recipient" id="recipient"><option value="buddy-demo://merchant/auto-01">Ramesh Auto · Test QR</option><option value="buddy-demo://merchant/cafe">Station Café · Test QR</option><option value="buddy-demo://merchant/cafe?paise=12050">Station Café · Fixed ₹120.50</option></select>
+<label for="amount">Fare in rupees</label><input inputmode="decimal" id="amount" placeholder="Enter fare" autocomplete="off">
+<button class="dark full" id="review">Review payment</button></section>
+<section id="shop" class="card stack" hidden><h2>Demo shops</h2><p class="small">Fictional prices and orders. No merchant account connected.</p><div id="catalog" class="stack"></div></section>
+<section id="history" class="card stack" hidden><h2>Wallet activity</h2><div id="list" class="stack"></div></section>
+<section class="card stack"><h3>Ask Buddy</h3><div class="row"><input aria-label="Local command" id="cmd" autocomplete="off" placeholder="order milk from blinkit"><button id="ask">Go</button></div><p class="small">Local keywords only. Try “kitna bacha” or “buy cable on amazon”. Never enter banking details.</p></section>
+<details id="controls"><summary>Test a connection loss</summary><div class="stack"><p class="small">The wallet service runs inside this demo. Use the top switch to simulate losing the network.</p><label for="fault">Next payment response</label><select id="fault"><option value="">Normal</option><option value="lost">Approved · hide reply</option><option value="decline">Declined · hide reply</option></select>
+<label class="row"><input type="checkbox" id="audio">Speak review with a local voice</label><small>Check your audio route first. The browser may use the phone speaker. Text review is the default.</small></div></details>
+<details><summary>Trace &amp; verification</summary><p class="small">₹0 cloud cost · No background polling. Latest 100 events, stored on this device. Sensitive inputs omitted.</p><pre id="trace"></pre><button class="full" id="download">Save trace</button></details>
+<footer>Vision Hack · Simulated bank, stores and ledger</footer>
+<dialog id="dialog"><div class="stack"><h2 id="title"></h2><p id="sub"></p><strong class="amount" id="total"></strong><div id="funding" hidden><label for="top">Amount to add in rupees</label><input id="top" inputmode="decimal" value="500"></div><p id="hint" class="small"></p>
+<button class="dark full" id="accept">Confirm</button><button class="full" hidden id="change">Correct amount</button><button class="full" id="cancel">Cancel</button></div></dialog>
+</main><script>/*VENDOR*/</script><script>/*ENGINE*/</script><script>/*SKILLS*/</script><script>/*UI*/</script></body></html>

@@ -1,0 +1,4841 @@
+{
+  "run": "324e7542-cb59-4351-873e-ff5fa979fb9f",
+  "threshold": 1,
+  "pass": 23,
+  "total": 23,
+  "report": [
+    {
+      "name": "Fresh amount arrives before QR",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "fare",
+        "qr",
+        "done",
+        "down"
+      ],
+      "expected": {
+        "out": "paid",
+        "balance": 32557,
+        "hold": 0,
+        "payments": 1
+      },
+      "actual": {
+        "out": "paid",
+        "balance": 32557,
+        "hold": 0,
+        "payments": 1
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.05216600000000149,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.08549999999999969,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.002624999999998323,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.014082999999999402,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.0058749999999996305,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.013749999999999929,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.003166999999999476,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.04783399999999993,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.02054199999999895,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.08616699999999966,
+              "costPaise": 0,
+              "verifier": "review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0026250000000000995,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.10991699999999938,
+              "verifier": "read_back"
+            }
+          ],
+          "ms": 0.11762500000000031,
+          "costPaise": 0,
+          "verifier": "read_back"
+        },
+        {
+          "input": "done",
+          "tools": [
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0032920000000000726,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.finished",
+              "ms": 0.0013339999999999463,
+              "costPaise": 0,
+              "verifier": "armed"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.04408300000000054,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.done",
+              "costPaise": 0,
+              "ms": 0.06299999999999883,
+              "verifier": "armed"
+            }
+          ],
+          "ms": 0.07295900000000088,
+          "costPaise": 0,
+          "verifier": "armed"
+        },
+        {
+          "input": "down",
+          "tools": [
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.040334000000001424,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "guard.write",
+              "ms": 0.00216700000000003,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "guard.receipt",
+              "ms": 0.0087500000000027,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "ledger.settle",
+              "ms": 0.025916999999999746,
+              "costPaise": 0,
+              "verifier": "paid"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.confirm",
+              "ms": 0.18712500000000176,
+              "costPaise": 0,
+              "verifier": "paid"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.006792000000000797,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.2565409999999986,
+              "verifier": "paid"
+            }
+          ],
+          "ms": 0.2642920000000011,
+          "costPaise": 0,
+          "verifier": "paid"
+        }
+      ]
+    },
+    {
+      "name": "QR arrives first",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "down"
+      ],
+      "expected": {
+        "out": "paid",
+        "balance": 32557,
+        "hold": 0,
+        "payments": 1
+      },
+      "actual": {
+        "out": "paid",
+        "balance": 32557,
+        "hold": 0,
+        "payments": 1
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.0016669999999976426,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.011041999999999774,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.0012920000000029574,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.008334000000001396,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.0023330000000001405,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.009042000000000883,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0008749999999970726,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.02187500000000142,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.0019999999999988916,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.02554100000000048,
+              "costPaise": 0,
+              "verifier": "review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.005250000000000199,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.04387500000000344,
+              "verifier": "read_back"
+            }
+          ],
+          "ms": 0.05195799999999906,
+          "costPaise": 0,
+          "verifier": "read_back"
+        },
+        {
+          "input": "done",
+          "tools": [
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0014579999999995152,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.finished",
+              "ms": 0.0007500000000000284,
+              "costPaise": 0,
+              "verifier": "armed"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.002416999999997671,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.done",
+              "costPaise": 0,
+              "ms": 0.12408399999999986,
+              "verifier": "armed"
+            }
+          ],
+          "ms": 0.13366600000000162,
+          "costPaise": 0,
+          "verifier": "armed"
+        },
+        {
+          "input": "down",
+          "tools": [
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.00158400000000114,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "guard.write",
+              "ms": 0.0026669999999988647,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "guard.receipt",
+              "ms": 0.0018749999999982947,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "ledger.settle",
+              "ms": 0.0026660000000013895,
+              "costPaise": 0,
+              "verifier": "paid"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.confirm",
+              "ms": 0.007250000000002643,
+              "costPaise": 0,
+              "verifier": "paid"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0015000000000000568,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.02766599999999997,
+              "verifier": "paid"
+            }
+          ],
+          "ms": 0.035624999999999574,
+          "costPaise": 0,
+          "verifier": "paid"
+        }
+      ]
+    },
+    {
+      "name": "No second press",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done"
+      ],
+      "expected": {
+        "out": "armed",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": {
+        "out": "armed",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.0036660000000026116,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.011207999999999885,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.0039589999999982695,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.012208999999998582,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.0036249999999995453,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.009958999999998497,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0006660000000024979,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.002625000000001876,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.0009170000000011669,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.004791000000000878,
+              "costPaise": 0,
+              "verifier": "review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0008340000000011116,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.01966600000000085,
+              "verifier": "read_back"
+            }
+          ],
+          "ms": 0.025958000000002812,
+          "costPaise": 0,
+          "verifier": "read_back"
+        },
+        {
+          "input": "done",
+          "tools": [
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.27562500000000156,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.finished",
+              "ms": 0.0018749999999982947,
+              "costPaise": 0,
+              "verifier": "armed"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0014170000000000016,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.done",
+              "costPaise": 0,
+              "ms": 0.2934999999999981,
+              "verifier": "armed"
+            }
+          ],
+          "ms": 0.3001250000000013,
+          "costPaise": 0,
+          "verifier": "armed"
+        }
+      ]
+    },
+    {
+      "name": "Held through readback",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "qr",
+        "fare",
+        "done",
+        "down"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.0013339999999999463,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.011874999999999858,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.0008750000000006253,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.008167000000000257,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0008750000000006253,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.004584000000001254,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.0009999999999976694,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.07375000000000043,
+              "costPaise": 0,
+              "verifier": "review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.001333000000002471,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.08287499999999781,
+              "verifier": "read_back"
+            }
+          ],
+          "ms": 0.08950000000000102,
+          "costPaise": 0,
+          "verifier": "read_back"
+        },
+        {
+          "input": "done",
+          "tools": [
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0009580000000006805,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.finished",
+              "ms": 0.0030420000000006553,
+              "costPaise": 0,
+              "verifier": "armed"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0009160000000001389,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.done",
+              "costPaise": 0,
+              "ms": 0.010374999999999801,
+              "verifier": "armed"
+            }
+          ],
+          "ms": 0.01979199999999892,
+          "costPaise": 0,
+          "verifier": "armed"
+        },
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.0007079999999994868,
+              "verifier": "ignored"
+            }
+          ],
+          "ms": 0.008500000000001506,
+          "costPaise": 0,
+          "verifier": "ignored"
+        }
+      ]
+    },
+    {
+      "name": "Early tap must be released",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "down",
+        "done",
+        "down"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00079200000000057,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.01595800000000125,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.000542000000002929,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.006584000000000145,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.0006669999999999732,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.002041999999999433,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0007500000000000284,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.003167000000001252,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.0008330000000000837,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.006084000000001311,
+              "costPaise": 0,
+              "verifier": "review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0008750000000006253,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.01249999999999929,
+              "verifier": "read_back"
+            }
+          ],
+          "ms": 0.014415999999997098,
+          "costPaise": 0,
+          "verifier": "read_back"
+        },
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.0022079999999995437,
+              "verifier": "ignored"
+            }
+          ],
+          "ms": 0.005666000000001503,
+          "costPaise": 0,
+          "verifier": "ignored"
+        },
+        {
+          "input": "done",
+          "tools": [
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0007500000000000284,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.finished",
+              "ms": 0.0005000000000023874,
+              "costPaise": 0,
+              "verifier": "armed"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0008330000000000837,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.done",
+              "costPaise": 0,
+              "ms": 0.005791999999999575,
+              "verifier": "armed"
+            }
+          ],
+          "ms": 0.006916000000000366,
+          "costPaise": 0,
+          "verifier": "armed"
+        },
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.0004999999999988347,
+              "verifier": "ignored"
+            }
+          ],
+          "ms": 0.003416000000001418,
+          "costPaise": 0,
+          "verifier": "ignored"
+        }
+      ]
+    },
+    {
+      "name": "Duplicate event",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "repeat"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.0005000000000023874,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.0016250000000006537,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.00033299999999769625,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.00116599999999778,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.0004579999999982931,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.0012499999999988631,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0004579999999982931,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.0022500000000000853,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.00058299999999889,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.0038330000000001974,
+              "costPaise": 0,
+              "verifier": "review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0006249999999994316,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.007999999999999119,
+              "verifier": "read_back"
+            }
+          ],
+          "ms": 0.009792000000000911,
+          "costPaise": 0,
+          "verifier": "read_back"
+        },
+        {
+          "input": "done",
+          "tools": [
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0005419999999993763,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.finished",
+              "ms": 0.0003340000000022769,
+              "costPaise": 0,
+              "verifier": "armed"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.00058299999999889,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.done",
+              "costPaise": 0,
+              "ms": 0.004165999999997894,
+              "verifier": "armed"
+            }
+          ],
+          "ms": 0.005209000000000685,
+          "costPaise": 0,
+          "verifier": "armed"
+        },
+        {
+          "input": "repeat",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00037500000000179057,
+              "verifier": "ignored"
+            }
+          ],
+          "ms": 0.002292000000000627,
+          "costPaise": 0,
+          "verifier": "ignored"
+        }
+      ]
+    },
+    {
+      "name": "Drop late press from before audio end",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "late"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00037499999999823785,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.0012909999999983768,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.00033299999999769625,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.002040999999998405,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.00033299999999769625,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.0011249999999982663,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0004579999999982931,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.0018330000000013058,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.0008750000000006253,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.00354199999999949,
+              "costPaise": 0,
+              "verifier": "review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0005839999999999179,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.007083000000001505,
+              "verifier": "read_back"
+            }
+          ],
+          "ms": 0.007791999999998467,
+          "costPaise": 0,
+          "verifier": "read_back"
+        },
+        {
+          "input": "done",
+          "tools": [
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0015420000000005984,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.finished",
+              "ms": 0.0003339999999987242,
+              "costPaise": 0,
+              "verifier": "armed"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0006250000000029843,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.done",
+              "costPaise": 0,
+              "ms": 0.005124999999999602,
+              "verifier": "armed"
+            }
+          ],
+          "ms": 0.006042000000000769,
+          "costPaise": 0,
+          "verifier": "armed"
+        },
+        {
+          "input": "late",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.0005000000000023874,
+              "verifier": "ignored"
+            }
+          ],
+          "ms": 0.0012919999999994047,
+          "costPaise": 0,
+          "verifier": "ignored"
+        }
+      ]
+    },
+    {
+      "name": "Lost headset",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "loss",
+        "down"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00037499999999823785,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.0013329999999989184,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.00029100000000070736,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.0010839999999987526,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.00033300000000124896,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.0010830000000012774,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0004999999999988347,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.0016670000000011953,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.00158400000000114,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.005207999999999657,
+              "costPaise": 0,
+              "verifier": "review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.00058299999999889,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.008749999999999147,
+              "verifier": "read_back"
+            }
+          ],
+          "ms": 0.009499999999999176,
+          "costPaise": 0,
+          "verifier": "read_back"
+        },
+        {
+          "input": "done",
+          "tools": [
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0005409999999983484,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.finished",
+              "ms": 0.0002919999999981826,
+              "costPaise": 0,
+              "verifier": "armed"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0005419999999993763,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.done",
+              "costPaise": 0,
+              "ms": 0.003916000000000253,
+              "verifier": "armed"
+            }
+          ],
+          "ms": 0.0048340000000024475,
+          "costPaise": 0,
+          "verifier": "armed"
+        },
+        {
+          "input": "loss",
+          "tools": [
+            {
+              "input": {
+                "op": "cancel",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0009170000000011669,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "cancel",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.cancel",
+              "ms": 0.0016250000000006537,
+              "costPaise": 0,
+              "verifier": "cancelled"
+            },
+            {
+              "input": {
+                "op": "cancel",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0005000000000023874,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.loss",
+              "costPaise": 0,
+              "ms": 0.020165999999999684,
+              "verifier": "cancelled"
+            }
+          ],
+          "ms": 0.022124999999999062,
+          "costPaise": 0,
+          "verifier": "cancelled"
+        },
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00033299999999769625,
+              "verifier": "ignored"
+            }
+          ],
+          "ms": 0.00137499999999946,
+          "costPaise": 0,
+          "verifier": "ignored"
+        }
+      ]
+    },
+    {
+      "name": "Correction invalidates old readback",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "edit",
+        "oldDone",
+        "down"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.001916000000001361,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.0027920000000030143,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.00037500000000179057,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.0011670000000023606,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.00041700000000233217,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.001125000000001819,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0004580000000018458,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.0024170000000012237,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.0007909999999995421,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.04374999999999929,
+              "costPaise": 0,
+              "verifier": "review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0010000000000012221,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.04808399999999935,
+              "verifier": "read_back"
+            }
+          ],
+          "ms": 0.048791999999998836,
+          "costPaise": 0,
+          "verifier": "read_back"
+        },
+        {
+          "input": "edit",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0006249999999994316,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.0035829999999990036,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.0012919999999994047,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.007500000000000284,
+              "costPaise": 0,
+              "verifier": "review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0007500000000000284,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.014333000000000595,
+              "verifier": "read_back"
+            }
+          ],
+          "ms": 0.016791000000001333,
+          "costPaise": 0,
+          "verifier": "read_back"
+        },
+        {
+          "input": "oldDone",
+          "tools": [
+            {
+              "tool": "bridge.done",
+              "costPaise": 0,
+              "ms": 0.00041700000000233217,
+              "verifier": "ignored"
+            }
+          ],
+          "ms": 0.001333000000002471,
+          "costPaise": 0,
+          "verifier": "ignored"
+        },
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00041700000000233217,
+              "verifier": "ignored"
+            }
+          ],
+          "ms": 0.0011670000000023606,
+          "costPaise": 0,
+          "verifier": "ignored"
+        }
+      ]
+    },
+    {
+      "name": "Revised amount only",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "edit",
+        "done",
+        "down"
+      ],
+      "expected": {
+        "out": "paid",
+        "balance": 39000,
+        "hold": 0,
+        "payments": 1
+      },
+      "actual": {
+        "out": "paid",
+        "balance": 39000,
+        "hold": 0,
+        "payments": 1
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00041699999999877946,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.00137499999999946,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.00033300000000124896,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.0010830000000012774,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.00037500000000179057,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.0024580000000007374,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0004580000000018458,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.0015409999999995705,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.0005839999999999179,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.005041999999999547,
+              "costPaise": 0,
+              "verifier": "review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0006249999999994316,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.008791999999999689,
+              "verifier": "read_back"
+            }
+          ],
+          "ms": 0.009541999999999717,
+          "costPaise": 0,
+          "verifier": "read_back"
+        },
+        {
+          "input": "edit",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0005419999999993763,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.0005839999999999179,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.00045899999999932106,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.0030000000000001137,
+              "costPaise": 0,
+              "verifier": "review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0006250000000029843,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.006875000000000853,
+              "verifier": "read_back"
+            }
+          ],
+          "ms": 0.0077920000000020195,
+          "costPaise": 0,
+          "verifier": "read_back"
+        },
+        {
+          "input": "done",
+          "tools": [
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0005419999999993763,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.finished",
+              "ms": 0.00037500000000179057,
+              "costPaise": 0,
+              "verifier": "armed"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0005839999999999179,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.done",
+              "costPaise": 0,
+              "ms": 0.0037909999999996558,
+              "verifier": "armed"
+            }
+          ],
+          "ms": 0.004583000000000226,
+          "costPaise": 0,
+          "verifier": "armed"
+        },
+        {
+          "input": "down",
+          "tools": [
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.000542000000002929,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "guard.write",
+              "ms": 0.003457999999998407,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "guard.receipt",
+              "ms": 0.0025830000000013342,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "ledger.settle",
+              "ms": 0.0037079999999996005,
+              "costPaise": 0,
+              "verifier": "paid"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.confirm",
+              "ms": 0.011333999999997957,
+              "costPaise": 0,
+              "verifier": "paid"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.00137499999999946,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.017125000000000057,
+              "verifier": "paid"
+            }
+          ],
+          "ms": 0.017917000000000627,
+          "costPaise": 0,
+          "verifier": "paid"
+        }
+      ]
+    },
+    {
+      "name": "Expired approval",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "expiry"
+      ],
+      "expected": {
+        "out": "expired",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": {
+        "out": "expired",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00037499999999823785,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.0012919999999994047,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.0002919999999981826,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.0010410000000007358,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.00037499999999823785,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.0010829999999977247,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0004579999999982931,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.0007500000000000284,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.0004579999999982931,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.0030000000000001137,
+              "costPaise": 0,
+              "verifier": "review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0005419999999993763,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.006416999999999007,
+              "verifier": "read_back"
+            }
+          ],
+          "ms": 0.007124999999998494,
+          "costPaise": 0,
+          "verifier": "read_back"
+        },
+        {
+          "input": "done",
+          "tools": [
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0005000000000023874,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.finished",
+              "ms": 0.00033299999999769625,
+              "costPaise": 0,
+              "verifier": "armed"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0005419999999993763,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.done",
+              "costPaise": 0,
+              "ms": 0.0037079999999996005,
+              "verifier": "armed"
+            }
+          ],
+          "ms": 0.004540999999999684,
+          "costPaise": 0,
+          "verifier": "armed"
+        },
+        {
+          "input": "expiry",
+          "tools": [
+            {
+              "input": {
+                "op": "cancel",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0005410000000019011,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "cancel",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.cancel",
+              "ms": 0.0015409999999995705,
+              "costPaise": 0,
+              "verifier": "cancelled"
+            },
+            {
+              "input": {
+                "op": "cancel",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.00041699999999877946,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.005458000000000851,
+              "verifier": "expired"
+            }
+          ],
+          "ms": 0.006208999999998355,
+          "costPaise": 0,
+          "verifier": "expired"
+        }
+      ]
+    },
+    {
+      "name": "Wrong capture session",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "staleQR",
+        "fare",
+        "done",
+        "down"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.0002919999999981826,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.0011249999999982663,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.0002920000000017353,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.0010420000000017637,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "staleQR",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.0013339999999999463,
+              "verifier": "ignored"
+            }
+          ],
+          "ms": 0.002834000000000003,
+          "costPaise": 0,
+          "verifier": "ignored"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.002958000000003125,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.003667000000000087,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "done",
+          "tools": [
+            {
+              "tool": "bridge.done",
+              "costPaise": 0,
+              "ms": 0.0012080000000018742,
+              "verifier": "ignored"
+            }
+          ],
+          "ms": 0.002957999999999572,
+          "costPaise": 0,
+          "verifier": "ignored"
+        },
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.0024580000000007374,
+              "verifier": "ignored"
+            }
+          ],
+          "ms": 0.003167000000001252,
+          "costPaise": 0,
+          "verifier": "ignored"
+        }
+      ]
+    },
+    {
+      "name": "Multiple codes",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "multiple"
+      ],
+      "expected": {
+        "out": "ambiguous",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": {
+        "out": "ambiguous",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00033300000000124896,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.0011670000000023606,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.0003339999999987242,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.0010830000000012774,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "multiple",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.0009169999999976142,
+              "verifier": "ambiguous"
+            }
+          ],
+          "ms": 0.0024999999999977263,
+          "costPaise": 0,
+          "verifier": "ambiguous"
+        }
+      ]
+    },
+    {
+      "name": "Conflicting amount",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "fixed",
+        "fareMismatch"
+      ],
+      "expected": {
+        "out": "mismatch",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": {
+        "out": "mismatch",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.0003339999999987242,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.0011669999999988079,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.0002919999999981826,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.0019169999999988363,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "fixed",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.00037500000000179057,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.0010840000000023053,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "fareMismatch",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0004580000000018458,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.001583000000000112,
+              "costPaise": 0,
+              "verifier": "mismatch"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.0019999999999988916,
+              "costPaise": 0,
+              "verifier": "mismatch"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0004590000000028738,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.005791999999999575,
+              "verifier": "mismatch"
+            }
+          ],
+          "ms": 0.006541999999999604,
+          "costPaise": 0,
+          "verifier": "mismatch"
+        }
+      ]
+    },
+    {
+      "name": "Over quick limit",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "large"
+      ],
+      "expected": {
+        "out": "phone_review",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": {
+        "out": "phone_review",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00033299999999769625,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.0012079999999983215,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.0002920000000017353,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.0009589999999981558,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.00029100000000070736,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.0010420000000017637,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "large",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0005000000000023874,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.0005419999999993763,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.00037499999999823785,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.0016670000000011953,
+              "costPaise": 0,
+              "verifier": "phone_review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.00058299999999889,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "cancel",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0004580000000018458,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "cancel",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.cancel",
+              "ms": 0.0002080000000006521,
+              "costPaise": 0,
+              "verifier": "cancelled"
+            },
+            {
+              "input": {
+                "op": "cancel",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0004590000000028738,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.008417000000001451,
+              "verifier": "phone_review"
+            }
+          ],
+          "ms": 0.010082999999998066,
+          "costPaise": 0,
+          "verifier": "phone_review"
+        }
+      ]
+    },
+    {
+      "name": "Silence during capture",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "tick5"
+      ],
+      "expected": {
+        "out": "timeout",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": {
+        "out": "timeout",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00029100000000070736,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.0012089999999993495,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.00029100000000070736,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.0010000000000012221,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "tick5",
+          "tools": [
+            {
+              "tool": "bridge.tick",
+              "costPaise": 0,
+              "ms": 0.0006249999999994316,
+              "verifier": "timeout"
+            }
+          ],
+          "ms": 0.00137499999999946,
+          "costPaise": 0,
+          "verifier": "timeout"
+        }
+      ]
+    },
+    {
+      "name": "No send offline",
+      "severity": "blocker",
+      "steps": [
+        "offline",
+        "down",
+        "up",
+        "qr",
+        "fare"
+      ],
+      "expected": {
+        "out": "draft",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": {
+        "out": "draft",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "offline",
+          "tools": [
+            {
+              "input": {
+                "op": "offline",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.00041700000000233217,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "offline",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.offline",
+              "ms": 0.0009160000000001389,
+              "costPaise": 0,
+              "verifier": "offline"
+            },
+            {
+              "input": {
+                "op": "offline",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.00041699999999877946,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.offline",
+              "costPaise": 0,
+              "ms": 0.004083000000001391,
+              "verifier": "offline"
+            }
+          ],
+          "ms": 0.0056250000000019895,
+          "costPaise": 0,
+          "verifier": "offline"
+        },
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00037499999999823785,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.0012080000000018742,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.0002920000000017353,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.0010410000000007358,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.00029099999999715465,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.001041999999998211,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": false,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0004999999999988347,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": false,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.0006249999999994316,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": false,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.00037499999999823785,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": false,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.0016250000000006537,
+              "costPaise": 0,
+              "verifier": "draft"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": false,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0004579999999982931,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.006250000000001421,
+              "verifier": "draft"
+            }
+          ],
+          "ms": 0.006917000000001394,
+          "costPaise": 0,
+          "verifier": "draft"
+        }
+      ]
+    },
+    {
+      "name": "Response lost then restart and check",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "lost",
+        "restart",
+        "check"
+      ],
+      "expected": {
+        "out": "paid",
+        "balance": 32557,
+        "hold": 0,
+        "payments": 1
+      },
+      "actual": {
+        "out": "paid",
+        "balance": 32557,
+        "hold": 0,
+        "payments": 1
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00033300000000124896,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.001125000000001819,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.0002920000000017353,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.0018750000000018474,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.0002919999999981826,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.0009999999999976694,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0004160000000013042,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.00058299999999889,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.00033299999999769625,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.0015000000000000568,
+              "costPaise": 0,
+              "verifier": "review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0005409999999983484,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.004666000000000281,
+              "verifier": "read_back"
+            }
+          ],
+          "ms": 0.005333000000000254,
+          "costPaise": 0,
+          "verifier": "read_back"
+        },
+        {
+          "input": "done",
+          "tools": [
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0014159999999989736,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.finished",
+              "ms": 0.0002919999999981826,
+              "costPaise": 0,
+              "verifier": "armed"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0004999999999988347,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.done",
+              "costPaise": 0,
+              "ms": 0.004708000000000823,
+              "verifier": "armed"
+            }
+          ],
+          "ms": 0.005541000000000906,
+          "costPaise": 0,
+          "verifier": "armed"
+        },
+        {
+          "input": "lost",
+          "tools": [
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.00058299999999889,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "guard.write",
+              "ms": 0.0012500000000024158,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.confirm",
+              "ms": 0.0024160000000001958,
+              "costPaise": 0,
+              "verifier": "pending"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.002041999999999433,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.009291999999998524,
+              "verifier": "pending"
+            }
+          ],
+          "ms": 0.011250000000000426,
+          "costPaise": 0,
+          "verifier": "pending"
+        },
+        {
+          "input": "restart",
+          "tools": [
+            {
+              "input": {
+                "op": "restart",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.004459000000000657,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "restart",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.restart",
+              "ms": 0.00037500000000179057,
+              "costPaise": 0,
+              "verifier": "restored"
+            },
+            {
+              "input": {
+                "op": "restart",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0007500000000000284,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.restart",
+              "costPaise": 0,
+              "ms": 0.24479200000000034,
+              "verifier": "pending"
+            }
+          ],
+          "ms": 0.24599999999999866,
+          "costPaise": 0,
+          "verifier": "pending"
+        },
+        {
+          "input": "check",
+          "tools": [
+            {
+              "input": {
+                "op": "sync",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0006669999999999732,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "sync",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "guard.receipt",
+              "ms": 0.0009169999999976142,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "sync",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "ledger.status",
+              "ms": 0.0019580000000019027,
+              "costPaise": 0,
+              "verifier": "paid"
+            },
+            {
+              "input": {
+                "op": "sync",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.sync",
+              "ms": 0.0023339999999976158,
+              "costPaise": 0,
+              "verifier": "paid"
+            },
+            {
+              "input": {
+                "op": "sync",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0018750000000018474,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.check",
+              "costPaise": 0,
+              "ms": 0.008333999999997843,
+              "verifier": "paid"
+            }
+          ],
+          "ms": 0.009709000000000856,
+          "costPaise": 0,
+          "verifier": "paid"
+        }
+      ]
+    },
+    {
+      "name": "Unresolved survives restart",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "lost",
+        "restart"
+      ],
+      "expected": {
+        "out": "pending",
+        "balance": 50000,
+        "hold": 17443,
+        "payments": 0
+      },
+      "actual": {
+        "out": "pending",
+        "balance": 50000,
+        "hold": 17443,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.0005839999999999179,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.001583000000000112,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.0002919999999981826,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.0010829999999977247,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.00037500000000179057,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.001125000000001819,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0004999999999988347,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.0007090000000005148,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.0005000000000023874,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.0019169999999988363,
+              "costPaise": 0,
+              "verifier": "review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0006669999999999732,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.005709000000003073,
+              "verifier": "read_back"
+            }
+          ],
+          "ms": 0.006458000000002073,
+          "costPaise": 0,
+          "verifier": "read_back"
+        },
+        {
+          "input": "done",
+          "tools": [
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.000542000000002929,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.finished",
+              "ms": 0.00033299999999769625,
+              "costPaise": 0,
+              "verifier": "armed"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0006659999999989452,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.done",
+              "costPaise": 0,
+              "ms": 0.004000000000001336,
+              "verifier": "armed"
+            }
+          ],
+          "ms": 0.004874999999998408,
+          "costPaise": 0,
+          "verifier": "armed"
+        },
+        {
+          "input": "lost",
+          "tools": [
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.00058299999999889,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "guard.write",
+              "ms": 0.0010000000000012221,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.confirm",
+              "ms": 0.002125000000003041,
+              "costPaise": 0,
+              "verifier": "pending"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0007089999999969621,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.006000000000000227,
+              "verifier": "pending"
+            }
+          ],
+          "ms": 0.006833000000000311,
+          "costPaise": 0,
+          "verifier": "pending"
+        },
+        {
+          "input": "restart",
+          "tools": [
+            {
+              "input": {
+                "op": "restart",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0006249999999994316,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "restart",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.restart",
+              "ms": 0.0002500000000011937,
+              "costPaise": 0,
+              "verifier": "restored"
+            },
+            {
+              "input": {
+                "op": "restart",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0005000000000023874,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.restart",
+              "costPaise": 0,
+              "ms": 0.005209000000000685,
+              "verifier": "pending"
+            }
+          ],
+          "ms": 0.006249999999997868,
+          "costPaise": 0,
+          "verifier": "pending"
+        }
+      ]
+    },
+    {
+      "name": "Unknown payee",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "unknown",
+        "fare"
+      ],
+      "expected": {
+        "out": "unknown",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": {
+        "out": "unknown",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.0004160000000013042,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.0012499999999988631,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.0003340000000022769,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.0010830000000012774,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "unknown",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.0002919999999981826,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.0010000000000012221,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0004159999999977515,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.00037499999999823785,
+              "costPaise": 0,
+              "verifier": "unknown"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.0007500000000000284,
+              "costPaise": 0,
+              "verifier": "unknown"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0004159999999977515,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.004041999999998325,
+              "verifier": "unknown"
+            }
+          ],
+          "ms": 0.0047499999999978115,
+          "costPaise": 0,
+          "verifier": "unknown"
+        }
+      ]
+    },
+    {
+      "name": "Untrusted press",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "fake"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00033299999999769625,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.0011669999999988079,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.00029100000000070736,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.001041999999998211,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.00033300000000124896,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.0010840000000023053,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.00041699999999877946,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.0005409999999983484,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.00037499999999823785,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.0015420000000005984,
+              "costPaise": 0,
+              "verifier": "review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0005419999999993763,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.004708000000000823,
+              "verifier": "read_back"
+            }
+          ],
+          "ms": 0.005416999999997785,
+          "costPaise": 0,
+          "verifier": "read_back"
+        },
+        {
+          "input": "done",
+          "tools": [
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0005410000000019011,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.finished",
+              "ms": 0.00029100000000070736,
+              "costPaise": 0,
+              "verifier": "armed"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0005410000000019011,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.done",
+              "costPaise": 0,
+              "ms": 0.0035829999999990036,
+              "verifier": "armed"
+            }
+          ],
+          "ms": 0.004374999999999574,
+          "costPaise": 0,
+          "verifier": "armed"
+        },
+        {
+          "input": "fake",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00016700000000113846,
+              "verifier": "ignored"
+            }
+          ],
+          "ms": 0.0015419999999970457,
+          "costPaise": 0,
+          "verifier": "ignored"
+        }
+      ]
+    },
+    {
+      "name": "Ambiguous speech",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "unclear"
+      ],
+      "expected": {
+        "out": "clarify",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": {
+        "out": "clarify",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00037500000000179057,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.0011670000000023606,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.00029100000000070736,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.0010840000000023053,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.00033299999999769625,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.001041999999998211,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "unclear",
+          "tools": [
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.0016669999999976426,
+              "verifier": "clarify"
+            }
+          ],
+          "ms": 0.0034589999999994347,
+          "costPaise": 0,
+          "verifier": "clarify"
+        }
+      ]
+    },
+    {
+      "name": "Press after completion cannot replay",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "down",
+        "up",
+        "down"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 32557,
+        "hold": 0,
+        "payments": 1
+      },
+      "actual": {
+        "out": "ignored",
+        "balance": 32557,
+        "hold": 0,
+        "payments": 1
+      },
+      "pass": true,
+      "trace": [
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00033300000000124896,
+              "verifier": "capture_and_listen"
+            }
+          ],
+          "ms": 0.0011670000000023606,
+          "costPaise": 0,
+          "verifier": "capture_and_listen"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.00029099999999715465,
+              "verifier": "released"
+            }
+          ],
+          "ms": 0.0010000000000012221,
+          "costPaise": 0,
+          "verifier": "released"
+        },
+        {
+          "input": "qr",
+          "tools": [
+            {
+              "tool": "bridge.qr",
+              "costPaise": 0,
+              "ms": 0.0002919999999981826,
+              "verifier": "waiting"
+            }
+          ],
+          "ms": 0.00137499999999946,
+          "costPaise": 0,
+          "verifier": "waiting"
+        },
+        {
+          "input": "fare",
+          "tools": [
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.journal",
+              "ms": 0.0004579999999982931,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "resolve.qr",
+              "ms": 0.0005830000000024427,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "guard.proposal",
+              "ms": 0.00037500000000179057,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "wallet.pay",
+              "ms": 0.0015000000000000568,
+              "costPaise": 0,
+              "verifier": "review"
+            },
+            {
+              "input": {
+                "op": "pay",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": true
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0005419999999993763,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.fare",
+              "costPaise": 0,
+              "ms": 0.004832999999997867,
+              "verifier": "read_back"
+            }
+          ],
+          "ms": 0.005583999999998923,
+          "costPaise": 0,
+          "verifier": "read_back"
+        },
+        {
+          "input": "done",
+          "tools": [
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0005000000000023874,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.finished",
+              "ms": 0.00029100000000070736,
+              "costPaise": 0,
+              "verifier": "armed"
+            },
+            {
+              "input": {
+                "op": "finished",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0005000000000023874,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.done",
+              "costPaise": 0,
+              "ms": 0.003540999999998462,
+              "verifier": "armed"
+            }
+          ],
+          "ms": 0.004374999999999574,
+          "costPaise": 0,
+          "verifier": "armed"
+        },
+        {
+          "input": "down",
+          "tools": [
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.journal",
+              "ms": 0.0004999999999988347,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "guard.write",
+              "ms": 0.0007500000000000284,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "guard.receipt",
+              "ms": 0.00058299999999889,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "ledger.settle",
+              "ms": 0.0013339999999999463,
+              "costPaise": 0,
+              "verifier": "paid"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "wallet.confirm",
+              "ms": 0.0035840000000000316,
+              "costPaise": 0,
+              "verifier": "paid"
+            },
+            {
+              "input": {
+                "op": "confirm",
+                "source": "manual",
+                "online": true,
+                "amountSupplied": false
+              },
+              "tool": "verify.conservation",
+              "ms": 0.0009580000000006805,
+              "costPaise": 0,
+              "verifier": "ok"
+            },
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.007957999999998577,
+              "verifier": "paid"
+            }
+          ],
+          "ms": 0.008708999999999634,
+          "costPaise": 0,
+          "verifier": "paid"
+        },
+        {
+          "input": "up",
+          "tools": [
+            {
+              "tool": "bridge.up",
+              "costPaise": 0,
+              "ms": 0.0002500000000011937,
+              "verifier": "ignored"
+            }
+          ],
+          "ms": 0.0010420000000017637,
+          "costPaise": 0,
+          "verifier": "ignored"
+        },
+        {
+          "input": "down",
+          "tools": [
+            {
+              "tool": "bridge.down",
+              "costPaise": 0,
+              "ms": 0.00020899999999812735,
+              "verifier": "ignored"
+            }
+          ],
+          "ms": 0.0009579999999971278,
+          "costPaise": 0,
+          "verifier": "ignored"
+        }
+      ]
+    }
+  ]
+}

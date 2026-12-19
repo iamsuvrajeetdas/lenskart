@@ -1,0 +1,483 @@
+{
+  "run": "1f96d2aa-f1ea-460a-a1fd-d8fee3d56103",
+  "threshold": 1,
+  "pass": 0,
+  "total": 23,
+  "report": [
+    {
+      "name": "Fresh amount arrives before QR",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "fare",
+        "qr",
+        "done",
+        "down"
+      ],
+      "expected": {
+        "out": "paid",
+        "balance": 32504,
+        "hold": 0,
+        "payments": 1
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "QR arrives first",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "down"
+      ],
+      "expected": {
+        "out": "paid",
+        "balance": 32504,
+        "hold": 0,
+        "payments": 1
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "No second press",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done"
+      ],
+      "expected": {
+        "out": "armed",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Held through readback",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "qr",
+        "fare",
+        "done",
+        "down"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Early tap must be released",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "down",
+        "done",
+        "down"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Duplicate event",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "repeat"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Drop late press from before audio end",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "late"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Lost headset",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "loss",
+        "down"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Correction invalidates old readback",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "edit",
+        "oldDone",
+        "down"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Revised amount only",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "edit",
+        "done",
+        "down"
+      ],
+      "expected": {
+        "out": "paid",
+        "balance": 39000,
+        "hold": 0,
+        "payments": 1
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Expired approval",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "expiry"
+      ],
+      "expected": {
+        "out": "expired",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Wrong capture session",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "staleQR",
+        "fare",
+        "done",
+        "down"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Multiple codes",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "multiple"
+      ],
+      "expected": {
+        "out": "ambiguous",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Conflicting amount",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "fixed",
+        "fareMismatch"
+      ],
+      "expected": {
+        "out": "mismatch",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Over quick limit",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "large"
+      ],
+      "expected": {
+        "out": "phone_review",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Silence during capture",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "tick5"
+      ],
+      "expected": {
+        "out": "timeout",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "No send offline",
+      "severity": "blocker",
+      "steps": [
+        "offline",
+        "down",
+        "up",
+        "qr",
+        "fare"
+      ],
+      "expected": {
+        "out": "draft",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Response lost then restart and check",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "lost",
+        "restart",
+        "check"
+      ],
+      "expected": {
+        "out": "paid",
+        "balance": 32504,
+        "hold": 0,
+        "payments": 1
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Unresolved survives restart",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "lost",
+        "restart"
+      ],
+      "expected": {
+        "out": "pending",
+        "balance": 50000,
+        "hold": 17496,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Unknown payee",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "unknown",
+        "fare"
+      ],
+      "expected": {
+        "out": "unknown",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Untrusted press",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "fake"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Ambiguous speech",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "unclear"
+      ],
+      "expected": {
+        "out": "clarify",
+        "balance": 50000,
+        "hold": 0,
+        "payments": 0
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    },
+    {
+      "name": "Press after completion cannot replay",
+      "severity": "blocker",
+      "steps": [
+        "down",
+        "up",
+        "qr",
+        "fare",
+        "done",
+        "down",
+        "up",
+        "down"
+      ],
+      "expected": {
+        "out": "ignored",
+        "balance": 32504,
+        "hold": 0,
+        "payments": 1
+      },
+      "actual": null,
+      "pass": false,
+      "trace": []
+    }
+  ]
+}
